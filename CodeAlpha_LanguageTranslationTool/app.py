@@ -3,7 +3,7 @@ CodeAlpha Language Translation Tool — Streamlit Application
 ============================================================
 
 A professional AI-powered language translation tool built with
-Helsinki-NLP MarianMT models. This Streamlit application provides
+Google Translate through deep-translator. This Streamlit application provides
 an intuitive interface for translating text between six languages.
 
 Run with:
@@ -303,10 +303,10 @@ with st.sidebar:
 
     st.markdown(
         """
-        **AI-Powered Translation** using Helsinki-NLP
-        MarianMT transformer models running **100 % locally**.
+        **AI-Powered Translation** using Google Translate
+        via the `deep-translator` library.
 
-        No API keys · No cloud calls · Fully offline
+        No API keys required · Instant setup · Lightweight
         """
     )
 
@@ -326,8 +326,7 @@ with st.sidebar:
     st.markdown(
         """
         - 🐍 Python 3.10+
-        - 🤗 Hugging Face Transformers
-        - 🔤 MarianMT (Helsinki-NLP)
+        - 🌍 Google Translate (via deep-translator)
         - 🎨 Streamlit
         """
     )
@@ -349,7 +348,7 @@ st.markdown(
     """
     <div class="hero">
         <h1>🌍 Language Translation Tool</h1>
-        <p>AI-powered translation using Helsinki-NLP MarianMT transformer models</p>
+        <p>AI-powered translation using Google Translate via deep-translator</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -496,7 +495,7 @@ else:
 st.markdown(
     """
     <div class="footer-text">
-        Built with ❤️ using Streamlit & Hugging Face Transformers<br>
+        Built with ❤️ using Streamlit & deep-translator<br>
         CodeAlpha AI Internship · Language Translation Tool
     </div>
     """,

@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <strong>AI-powered language translation using Helsinki-NLP MarianMT transformer models</strong>
+  <strong>AI-powered language translation using Google Translate via deep-translator</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
   <img src="https://img.shields.io/badge/Streamlit-1.30+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Google%20Translate-deep--translator-4285F4?style=for-the-badge&logo=googletranslate&logoColor=white"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge"/>
 </p>
 
@@ -19,7 +19,9 @@
 
 ## 📖 Project Overview
 
-**CodeAlpha Language Translation Tool** is a professional, AI-powered language translation application built as part of the **CodeAlpha AI Internship**. It leverages state-of-the-art **MarianMT** neural machine translation models from **Helsinki-NLP** to deliver high-quality translations between six major world languages — entirely offline, with **no API keys or cloud services required**.
+**CodeAlpha Language Translation Tool** is a professional, AI-powered language translation application built as part of the **CodeAlpha AI Internship**.
+
+This project uses Google Translate through the deep-translator library to satisfy the CodeAlpha Language Translation Tool requirements.
 
 The application features a sleek, dark-themed Streamlit interface with real-time metrics, translation history, and a modular, production-ready codebase.
 
@@ -29,14 +31,12 @@ The application features a sleek, dark-themed Streamlit interface with real-time
 
 | Feature                        | Description                                                    |
 | ------------------------------ | -------------------------------------------------------------- |
-| 🤖 **AI Translation**         | Neural machine translation via MarianMT transformer models     |
+| 🤖 **AI Translation**         | Machine translation via Google Translate (deep-translator)     |
 | 🌐 **6 Languages**            | English, French, Arabic, Spanish, German, Italian              |
-| 🔒 **100% Local**             | No API keys, no cloud — runs entirely on your machine          |
 | 🎨 **Dark UI**                | Professional dark theme with gradient accents                  |
 | 📊 **Text Metrics**           | Real-time word & character count                               |
-| 📜 **Translation History**    | Session-based history with timestamps & model info             |
+| 📜 **Translation History**    | Session-based history with timestamps & translation engine info|
 | 📋 **Copy to Clipboard**      | One-click copy of translated text                              |
-| ⚡ **Model Caching**          | Models loaded once and cached in memory for instant re-use     |
 | 🗑️ **Clear History**         | Reset translation history with a single click                  |
 | 📱 **Responsive Layout**      | Sidebar navigation + wide main content area                    |
 
@@ -58,24 +58,22 @@ The application features a sleek, dark-themed Streamlit interface with real-time
 │  ┌─────────────────────────────────────────────┐ │
 │  │         TranslationService                  │ │
 │  │       (translator.py — Business Logic)      │ │
-│  │  ┌──────────┐  ┌───────────┐  ┌──────────┐ │ │
-│  │  │  Model   │  │  Inference │ │  Error   │ │ │
-│  │  │  Cache   │  │  Engine    │ │  Handler │ │ │
-│  │  └────┬─────┘  └─────┬─────┘ └──────────┘ │ │
-│  │       │              │                     │ │
-│  │       ▼              ▼                     │ │
-│  │  ┌──────────────────────────────────┐      │ │
-│  │  │   Helsinki-NLP MarianMT Models   │      │ │
-│  │  │      (Hugging Face Hub)          │      │ │
-│  │  └──────────────────────────────────┘      │ │
+│  │  ┌──────────────┐             ┌──────────┐  │ │
+│  │  │  Translation  │             │  Error   │  │ │
+│  │  │  Inference    │             │  Handler │  │ │
+│  │  └──────┬───────┘             └──────────┘  │ │
+│  │         │                                   │ │
+│  │         ▼                                   │ │
+│  │  ┌──────────────────────────────────┐       │ │
+│  │  │  deep-translator (Google Translate)│      │ │
+│  │  └──────────────────────────────────┘       │ │
 │  └─────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────┘
 ```
 
 ### Key Design Decisions
 
-- **Separation of Concerns**: `translator.py` contains all NLP/ML logic; `app.py` handles only UI.
-- **Model Caching**: Models are loaded once per session and stored in a dictionary cache, avoiding redundant downloads.
+- **Separation of Concerns**: `translator.py` contains all translation API logic; `app.py` handles only UI.
 - **Dataclass Results**: `TranslationResult` provides a typed, structured response from the service.
 - **Error Propagation**: Errors are returned as part of the result object (not raised), allowing the UI to display friendly messages.
 
@@ -86,7 +84,7 @@ The application features a sleek, dark-themed Streamlit interface with real-time
 ```
 CodeAlpha_LanguageTranslationTool/
 ├── app.py                  # Streamlit application (UI layer)
-├── translator.py           # TranslationService class (NLP layer)
+├── translator.py           # TranslationService class (NLP/Translation layer)
 ├── requirements.txt        # Python dependencies
 ├── README.md               # This file
 ├── assets/
@@ -102,7 +100,7 @@ CodeAlpha_LanguageTranslationTool/
 
 - **Python 3.10+**
 - **pip** (Python package manager)
-- ~2 GB disk space for model downloads (per language pair)
+- **Internet connection** (for Google Translate API requests via deep-translator)
 
 ### Steps
 
@@ -124,8 +122,6 @@ streamlit run app.py
 ```
 
 The app will open automatically at **http://localhost:8501**.
-
-> **Note:** The first translation for each language pair will download the MarianMT model from Hugging Face (~300 MB per pair). Subsequent translations use the cached model and are near-instant.
 
 ---
 
@@ -159,25 +155,19 @@ The app will open automatically at **http://localhost:8501**.
 | ------------------------- | ------------------------------------ |
 | **Python 3.10+**          | Core programming language            |
 | **Streamlit**             | Web-based user interface             |
-| **Hugging Face Transformers** | Model loading & inference        |
-| **Helsinki-NLP MarianMT** | Pre-trained translation models       |
-| **PyTorch**               | Deep learning backend                |
-| **SentencePiece**         | Sub-word tokenisation                |
-| **Sacremoses**            | Text pre/post-processing             |
+| **deep-translator**       | Google Translate API Wrapper         |
 
 ---
 
 ## 🔮 Future Improvements
 
-- [ ] **Auto-detect source language** using `langdetect` or a classifier model
+- [ ] **Auto-detect source language** using deep-translator's `auto` option
 - [ ] **Batch translation** — translate multiple paragraphs or files at once
-- [ ] **More languages** — add Chinese, Japanese, Korean, Portuguese, Russian, etc.
+- [ ] **More languages** — leverage other translation providers supported by deep-translator
 - [ ] **Speech-to-text input** using Whisper for voice-based translation
 - [ ] **Text-to-speech output** to pronounce translations
-- [ ] **Translation quality scoring** using BLEU or COMET metrics
 - [ ] **Persistent history** via SQLite or JSON file storage
 - [ ] **Docker deployment** for one-command setup
-- [ ] **REST API endpoint** using FastAPI alongside the Streamlit UI
 
 ---
 
@@ -189,8 +179,7 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for d
 
 ## 🙏 Acknowledgements
 
-- **[Helsinki-NLP](https://huggingface.co/Helsinki-NLP)** — for the open-source MarianMT translation models
-- **[Hugging Face](https://huggingface.co)** — for the Transformers library and model hub
+- **[deep-translator](https://github.com/nidhaloff/deep-translator)** — for the easy-to-use Google Translate translation library
 - **[Streamlit](https://streamlit.io)** — for the rapid app development framework
 - **[CodeAlpha](https://www.codealpha.tech)** — for the AI Internship programme
 
